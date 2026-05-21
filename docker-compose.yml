@@ -1,0 +1,28 @@
+#веб приложение
+services:
+  web-app:
+    build: ./web-app
+    ports:
+      - "8098:8000"
+    networks:
+      - mynetwork
+
+#nginx
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    networks:
+      - mynetwork
+
+#клиент
+  client:
+    build: ./client
+    depends_on:
+      - web-app
+    networks:
+      - mynetwork
+
+networks:
+  mynetwork:
+    driver: bridge

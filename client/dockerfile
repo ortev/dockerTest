@@ -1,0 +1,10 @@
+FROM python:3.11-alpine
+
+WORKDIR /client
+
+COPY client.py .
+
+RUN adduser -D clientuser
+USER clientuser
+
+CMD ["python", "client.py"]
